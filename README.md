@@ -43,14 +43,15 @@ This project uses the [TCGA Pan-Cancer RNA-Seq dataset](https://archive.ics.uci.
 - Top-ranked gene (`gene_9175`) had an F-score of **3836**, far above the next tier — a boxplot confirmed this gene shows a distinct, elevated expression pattern specifically in PRAD samples compared to the other four cancer types.
 
 ### 6. Modeling
-Two classifiers were trained on the 500 selected genes and evaluated on the held-out test set:
-
+Three classifiers were trained on the 500 selected genes and evaluated on the held-out test set:
+ 
 | Model | Accuracy |
 |---|---|
-| Logistic Regression | 98.14% |
-| **Random Forest** | **98.76%** |
-
-Random Forest achieved the strongest results, with per-class precision and recall at or near 1.00 for KIRC and PRAD, and only minor confusion between BRCA and LUAD.
+| **Logistic Regression** | **99.38%** |
+| Random Forest | 98.76% |
+| **SVM (RBF kernel)** | **99.38%** |
+ 
+Logistic Regression and SVM tied for the best performance, each misclassifying only 1 of 161 test samples. Random Forest performed marginally behind, with its main confusion between BRCA and LUAD. All three models achieved near-perfect precision and recall for COAD, KIRC, and PRAD, suggesting the 500 selected genes carry a strong, largely linearly-separable signal — which is consistent with the clean class separation already visible in the PCA projection.
 
 ### 7. Feature Importance Validation
 To sanity-check whether the statistically selected genes were actually meaningful to the model (and not just artifacts of the ANOVA test), Random Forest feature importances were compared against the ANOVA F-scores using **Spearman rank correlation**:
